@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-hotel"></i> Hotel Cihuy</h1>
+            <nav>
+                <a href="#" class="active">Home</a>
+                <a href="#fasilitas">Fasilitas</a>
+                <a href="#kamar">Kamar</a>
+                <a href="#pesan">Pesan</a>
+                <a href="#" id="loginBtn">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Selamat Datang di Hotel Kami</h2>
+            <p>Hotel nyaman dengan harga terjangkau</p>
+            <a href="#kamar" class="btn">Lihat Kamar</a>
+        </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section id="fasilitas" class="section">
+        <div class="container">
+            <h2>Fasilitas Hotel</h2>
+            <div class="facilities" id="facilitiesList">
+                <!-- Fasilitas akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kamar -->
+    <section id="kamar" class="section">
+        <div class="container">
+            <h2>Kamar Tersedia</h2>
+            <div class="rooms" id="roomsList">
+                <!-- Kamar akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Pesan -->
+    <section id="pesan" class="section">
+        <div class="container">
+            <h2>Pesan Kamar</h2>
+            <div class="form-container">
+                <form id="bookingForm">
+                    <input type="text" id="nama" placeholder="Nama Lengkap" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="tel" id="telepon" placeholder="Nomor Telepon" required>
+                    
+                    <select id="tipeKamar" required>
+                        <option value="">Pilih Tipe Kamar</option>
+                        <option value="Standard">Standard (Rp 500.000)</option>
+                        <option value="Deluxe">Deluxe (Rp 800.000)</option>
+                        <option value="Suite">Suite (Rp 1.200.000)</option>
+                    </select>
+                    
+                    <input type="date" id="checkin" required>
+                    <input type="date" id="checkout" required>
+                    <input type="number" id="jumlah" placeholder="Jumlah Kamar" min="1" max="5" required>
+                    
+                    <button type="submit" class="btn">Pesan Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Hotel Sederhana. Tugas Web Development.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <select id="role">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <p class="info">User: user / user123</p>
+            <p class="info">Admin: admin / admin123</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

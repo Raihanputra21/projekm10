@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User - Hotel Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-hotel"></i> Dashboard User</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <button onclick="logout()" class="btn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="#" onclick="showSection('fasilitas')" class="active">
+                <i class="fas fa-swimming-pool"></i> Fasilitas
+            </a>
+            <a href="#" onclick="showSection('kamar')">
+                <i class="fas fa-bed"></i> Kamar
+            </a>
+            <a href="#" onclick="showSection('pesanan')">
+                <i class="fas fa-clipboard-list"></i> Pesanan Saya
+            </a>
+            <a href="#" onclick="showSection('history')">
+                <i class="fas fa-history"></i> History
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Fasilitas -->
+            <div id="fasilitas" class="section">
+                <h2>Fasilitas Hotel</h2>
+                <div class="facilities" id="userFacilities">
+                    <!-- Data akan diisi oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Kamar -->
+            <div id="kamar" class="section" style="display:none">
+                <h2>Kamar Tersedia</h2>
+                <div class="rooms" id="userRooms">
+                    <!-- Data akan diisi oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Pesanan Saya -->
+            <div id="pesanan" class="section" style="display:none">
+                <h2>Pesanan Saya</h2>
+                <div class="dashboard-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Kamar</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userBookings">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- History Sederhana -->
+            <div id="history" class="section" style="display:none">
+                <h2>History Pemesanan</h2>
+                
+                <div class="dashboard-card">
+                    <h3>Semua Pesanan Anda</h3>
+                    
+                    <!-- Info Statistik Sederhana -->
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                        <p style="margin: 5px 0;">
+                            <strong>Total Pesanan:</strong> <span id="totalPesanan">0</span> |
+                            <strong>Status Terbaru:</strong> <span id="statusTerbaru">-</span>
+                        </p>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Kamar</th>
+                                <th>Durasi</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyList">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Hotel Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-hotel"></i> Panel Admin</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <button onclick="logout()" class="btn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="#" onclick="showSection('dashboard')" class="active">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="#" onclick="showSection('fasilitas')">
+                <i class="fas fa-swimming-pool"></i> Kelola Fasilitas
+            </a>
+            <a href="#" onclick="showSection('kamar')">
+                <i class="fas fa-bed"></i> Kelola Kamar
+            </a>
+            <a href="#" onclick="showSection('pesanan')">
+                <i class="fas fa-clipboard-list"></i> Data Pesanan
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="section">
+                <h2>Dashboard Admin</h2>
+                <div class="dashboard-card">
+                    <h3>Statistik</h3>
+                    <p>Total Pesanan: <span id="totalBookings">0</span></p>
+                    <p>Pesanan Pending: <span id="pendingBookings">0</span></p>
+                    <p>Total Kamar: <span id="totalRooms">0</span></p>
+                </div>
+            </div>
+
+            <!-- Kelola Fasilitas -->
+            <div id="fasilitas" class="section" style="display:none">
+                <h2>Kelola Fasilitas</h2>
+                
+                <!-- Form Tambah Fasilitas -->
+                <div class="dashboard-card">
+                    <h3>Tambah Fasilitas Baru</h3>
+                    <form id="addFacilityForm">
+                        <input type="text" id="facilityName" placeholder="Nama Fasilitas" required>
+                        <input type="text" id="facilityDesc" placeholder="Deskripsi" required>
+                        <button type="submit" class="btn">Tambah</button>
+                    </form>
+                </div>
+
+                <!-- Daftar Fasilitas -->
+                <div class="dashboard-card">
+                    <h3>Daftar Fasilitas</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Deskripsi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="facilityList">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Kelola Kamar -->
+            <div id="kamar" class="section" style="display:none">
+                <h2>Kelola Kamar</h2>
+                
+                <!-- Form Tambah Kamar -->
+                <div class="dashboard-card">
+                    <h3>Tambah Kamar Baru</h3>
+                    <form id="addRoomForm">
+                        <input type="text" id="roomName" placeholder="Nama Kamar" required>
+                        <input type="number" id="roomPrice" placeholder="Harga" required>
+                        <input type="text" id="roomDesc" placeholder="Deskripsi" required>
+                        <button type="submit" class="btn">Tambah</button>
+                    </form>
+                </div>
+
+                <!-- Daftar Kamar -->
+                <div class="dashboard-card">
+                    <h3>Daftar Kamar</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Harga</th>
+                                <th>Deskripsi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomList">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Pesanan -->
+            <div id="pesanan" class="section" style="display:none">
+                <h2>Data Pesanan</h2>
+                <div class="dashboard-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama</th>
+                                <th>Kamar</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingList">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
